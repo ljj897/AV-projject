@@ -1,0 +1,115 @@
+ffplay rtmp://47.92.75.80:1935/live/test111 -x 400 -y 400 -top 100 -left 0 -fflags nobuffer
+ffplay rtmp://119.23.22.156:9200/live/test222 -x 400 -y 400 -top 100 -left 600 -fflags nobuffer
+ffplay srt://119.23.22.156:9101/live/test111 -x 400 -y 400 -top 100 -left 1200 -fflags nobuffer
+ffplay srt://119.23.137.92:9101/live/test222 -x 400 -y 400 -top 100 -left 1800 -fflags nobuffer
+ffplay -x 400 -y 400 srt://119.23.137.92:9100?streamid=live.sls.com/live/102 -fflags nobuffer
+
+ffplay srt://119.23.22.156:9101 -x 400 -y 400 -top 100  -fflags nobuffer
+ffplay srt://119.23.137.92:9101 -x 400 -y 400 -top 100  -fflags nobuffer
+
+ffplay srt://8.140.161.119:8080?streamid=srt.icbtlive.com/live/cam01 -x 400 -y 400 -fflags nobuffer
+ffplay srt://8.140.161.119:8080?streamid=srt.icbtlive.com/live/cam03 -x 400 -y 400 -fflags nobuffer
+ffplay srt://8.140.161.119:8080?streamid=srt.icbtlive.com/live/cam04 -x 400 -y 400 -fflags nobuffer
+ffplay srt://8.140.161.119:8080?streamid=srt.icbtlive.com/live/cam05 -x 400 -y 400 -fflags nobuffer
+
+ffplay srt://bagtest.icbtlive.com:8080?streamid=srt.icbtlive.com/live/cam04 -x 400 -y 400 -fflags nobuffer
+
+ffplay srt://183.3.138.218:9101/live/01 -x 400 -y 400 -top 100  -fflags nobuffer
+
+ffplay srt://183.3.138.218:9101/live/02 -x 400 -y 400 -top 100  -fflags nobuffer
+ffplay srt://121.8.166.35:9101/live/02 -x 400 -y 400 -top 100  -fflags nobuffer
+
+ffplay srt://183.3.138.218:9101 -x 400 -y 400 -top 100  -fflags nobuffer
+ffplay srt://121.8.166.35:9101 -x 400 -y 400 -top 100  -fflags nobuffer
+
+ffplay  srt://183.3.138.218:8080?streamid=live.sls.com/live/01   -x 400 -y 400 -top 100
+ffplay  srt://183.3.138.218:8080?streamid=live.sls.com/live/02   -x 400 -y 400 -top 100
+ffplay  srt://bagtest.icbtlive.com:8080?streamid=srt.icbtlive.com/live/cam140
+
+ffplay  srt://119.23.22.156:9100?streamid=live.sls.com/live/30   -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay  srt://119.23.137.92:9100?streamid=live.sls.com/live/D9   -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay  srt://119.23.137.92:9100?streamid=live.sls.com/live/77   -x 400 -y 400 -top 100 -fflags nobuffer
+
+拉流
+ffplay  srt://bagtest.icbtlive.com:8080?streamid=srt.icbtlive.com/live/11 -fflags nobuffer -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://bagtest.icbtlive.com:8080?streamid=srt.icbtlive.com/live/A0002H  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://bagtest.icbtlive.com:8080?streamid=srt.icbtlive.com/live/A0002H  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://bagtest.icbtlive.com:8080?streamid=srt.icbtlive.com/live/A0005H  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://bagtest.icbtlive.com:8080?streamid=srt.icbtlive.com/live/A0005L  -x 400 -y 400 -top 100 -fflags nobuffer
+
+ffplay -x 400 -y 400 srt://10.0.0.44:9100?streamid=live.sls.com/live/102
+
+
+srt://119.23.22.156:9100?streamid=uplive.sls.com/live/98
+ffplay srt://192.168.1.20:8080?streamid=live.sls.com/live/cz_01 -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://119.23.22.156:9100?streamid=live.sls.com/live/98  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://119.23.22.156:9100?streamid=live.sls.com/live/30  -x 400 -y 400 -top 100 -fflags nobuffer
+
+ffplay srt://192.168.1.20:8080?streamid=live.sls.com/live/cz_01_h  -x 400 -y 400 -top 100 -fflags nobuffer
+srt://119.23.22.156:9100?streamid=uplive.sls.com/live/99
+ffplay srt://119.23.22.156:9100?streamid=live.sls.com/live/99  -x 400 -y 400 -top 100 -fflags nobuffer
+
+ffplay srt://119.23.22.156:9100?streamid=live.sls.com/live/10H  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://119.23.22.156:9100?streamid=live.sls.com/live/10L  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://119.23.22.156:9100?streamid=live.sls.com/live/10L  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://119.23.22.156:9100?streamid=live.sls.com/live/01 -x 400 -y 400 -top 100 -fflags nobuffer
+
+ffplay srt://192.168.16.51:8080?streamid=live.sls.com/live/01  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay -vcodec h264_cuvid srt://192.168.100.77:8080?streamid=live.sls.com/live/102  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay -vcodec h264_cuvid srt://192.168.100.77:8080?streamid=live.sls.com/live/103  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay -vcodec h264_cuvid srt://192.168.100.77:8080?streamid=live.sls.com/live/104  -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay -vcodec h264_cuvid srt://192.168.100.77:8080?streamid=live.sls.com/live/105  -x 400 -y 400 -top 100 -fflags nobuffer
+
+ffplay rtmp地址：
+ffplay -x 400 -y 400 rtmp://47.92.75.80:1935/live/cz01
+ffplay -x 400 -y 400 rtmp://192.168.100.77:1935/live/cz01
+ffplay -x 400 -y 400 rtmp://192.168.100.77:1935/live/cz02
+ffplay -x 400 -y 400 rtmp://192.168.100.77:1935/live/cz03
+ffplay -x 400 -y 400 rtmp://192.168.100.77:1935/live/cz03
+
+ffplay -x 400 -y 400 rtmp://47.92.75.80:1935/live/057H
+ffplay -async video  -x 400 -y 400 rtmp://47.92.75.80:1935/live/0013H
+ffplay -sync ext -x 400 -y 400 rtmp://47.92.75.80:1935/live/0013H
+
+
+把直播流保存到文件
+ffmpeg -i srt://119.23.22.156:9100?streamid=live.sls.com/live/30 -c copy test_sdi_hevc.ts
+ffmpeg -i rtmp://119.23.22.156:9101/live/01 -c:a copy -bsf:a aac_adtstoasc  test_sdi_sei.ts
+ffmpeg -i rtmp://119.23.22.156:9101/live/01 -c:v libx265 -c:a copy -bsf:a aac_adtstoasc  test_sdi_sei.ts
+
+
+推流命令3
+ffmpeg -re -i test_h265.ts -c copy -c:a copy -bsf:a aac_adtstoasc -f flv rtmp://127.0.0.1:1935/live/01
+ffmpeg -re -i test_h265.ts -c copy -c:a copy -bsf:a aac_adtstoasc -f flv rtmp://127.0.0.1:1935/live/01
+ffmpeg -re -i test.h264 -f mpegts srt://192.168.100.77:8080?streamid=uplive.sls.com/live/102
+
+播放RTMP服务器
+ffplay -x 400 -y 400 rtmp://119.23.22.156:9101/live/01 -fflags nobuffer
+ffplay -x 400 -y 400 rtmp://192.168.1.20:1935/live/0556H -fflags nobuffer
+ffplay -x 400 -y 400 rtmp://192.168.1.20:1935/live/0556H -fflags nobuffer
+ffplay -x 400 -y 400 rtmp://192.168.1.20:1935/live/014H -fflags nobuffer
+ffplay -x 400 -y 400 rtmp://192.168.1.20:1935/live/01 -fflags nobuffer
+ffplay -x 400 -y 400 rtmp://10.0.0.88:1935/live/cz01 -fflags nobuffer
+ffplay -x 400 -y 400 rtmp://192.168.1.20:1935/live/cz01
+
+播放SRT服务器
+ffplay srt://192.168.1.20:8080?streamid=live.sls.com/live/01 -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://192.168.1.20:8080?streamid=live.sls.com/live/cz_01 -x 400 -y 400 -top 100 -fflags nobuffer
+ffplay srt://10.0.0.88:8080?streamid=live.sls.com/live/cz_01 -x 400 -y 400 -top 100 -fflags nobuffer
+
+播放rtsp服务器
+ffplay -x 400 -y 400 rtsp://10.0.0.5:554/live/main_stream -fflags nobuffer
+
+
+ffprobe srt://192.168.1.20:8080?streamid=live.sls.com/live/cz_01 -x 400 -y 400 -top 100 -fflags nobuffer
+
+deb http://archive.ubuntu.com/ubuntu/ xenial-backports main universe multiverse restricted
+deb http://archive.ubuntu.com/ubuntu/ xenial main universe multiverse restricted
+deb http://archive.ubuntu.com/ubuntu/ xenial-updates main universe multiverse restricted
+deb http://security.ubuntu.com/ubuntu/ xenial-security main universe multiverse restricted
+
+
+
+
+
+

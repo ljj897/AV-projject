@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FFMPEG_CONFIG</title>
+    <style>
+        /* 添加基本的CSS样式 */
+        ul.menu {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #333;
+        }
+
+        ul.menu li {
+            float: left;
+        }
+
+        ul.menu li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        /* 鼠标悬停时的样式 */
+        ul.menu li a:hover {
+            background-color: #111;
+        }
+    </style>
+</head>
+
+<body>
+    <ul class="menu">
+        <li><a href="/cgi-bin/scan_dir_cgi.cgi">Photo_Manage</a></li>
+        <li><a href="ffmpeg_config.html">Edit_URL</a></li>
+        <li><a href="ffmpeg_config.html">URL_Manage</a></li>
+        <li><a href="ffmpeg_mp4_config.html">EDIT_MP4</a></li>
+        <li><a href="decode_video.html">Remote_Moniting</a></li>
+        <li><a href="/cgi-bin/scan_video_cgi.cgi">Video_Manage</a></li>
+    </ul>
+
+    <form action="/cgi-bin/save_ffmpeg_config.cgi" method="post">
+        <input type="text" name="url_address" placeholder="Enter your url_address"/>
+        <button type="submit">Add_URL</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,12 @@
+最新代码上传到gitee
+git clone https://gitee.com/harry12345123/ffmpeg_arc_face-recognize.git
+ 
+用户名:Harry12345123
+密码:Aa123456
+ 
+
+git clone https://gitee.com/harry12345123/FFMPEG_DNN_Project.git
+ 
+ 
+用户名:Harry12345123
+密码:Aa123456

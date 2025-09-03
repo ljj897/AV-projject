@@ -1,0 +1,28 @@
+
+原文：
+
+https://github.com/illuspas/nginx-rtmp-win32
+高人编译的win下的nginx，已经支持h265的rtmp，hls未使用
+rtmp 和hls中的h265 的ID为 12
+
+nginx rtmp模块源码，支持h265：
+https://github.com/adwpc/nginx-rtmp-module
+
+不支持h265的源码：
+https://github.com/arut/nginx-rtmp-module
+
+rtmp h265播放测试工具：
+https://github.com/daniulive/SmarterStreaming
+
+
+./sbin/nginx -c /usr/local/etc/nginx/nginx.conf
+./sbin/nginx -c /usr/local/nginx/nginx.conf
+./sbin/nginx -c /usr/local/nginx/conf/nginx.conf
+./sbin/nginx -s reload
+
+
+
+
+NGINX依赖H265 RTMP服务器
+
+./configure --prefix=/usr/local/nginx --with-zlib=../zlib-1.2.11 --with-http_ssl_module --with-openssl=../openssl-1.0.1u  --add-module=../nginx-rtmp-module

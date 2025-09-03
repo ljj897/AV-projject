@@ -1,0 +1,110 @@
+ffplay播放yuv
+ffplay -f rawvideo -video_size 1920x1080 a.yuv
+ffplay -f rawvideo -pix_fmt nv12  -video_size 352x288 output_352x288.nv12
+ffplay -f rawvideo -pix_fmt nv12  -video_size 1920x1080 test_hdmi.nv12
+ffplay -f rawvideo -video_size 1920x1080 -framerate 50 output_high_before.yuv
+
+OGG转换成WAV
+ffmpeg -i Twins_Next.ogg -ac 2 -ar 48000 Twins_Next.wav
+
+PCM转成WAV
+ffmpeg -f s16le -ar 48000 -ac 2 -i input.pcm output.wav
+
+WAV转成PCM
+ffmpeg -i lucky.wav -f s16le -ar 48000 -acodec pcm_f16le Mysong.pcm
+
+ffplay播放pcm
+ffplay -ar 48000 -channels 2 -f s16le -i test_sdi_origin.pcm
+
+
+ffmpeg ebur128过滤器
+ffmpeg -nostats -i stars.mp3 -filter_complex ebur128 -f null -
+
+ffmpeg解码视频命令：
+ffmpeg -i test1.h264 -c:v rawvideo -pix_fmt yuv420p test1.yuv
+
+ffmpeg音频解码命令：
+ffmpeg -i test.aac -f s16le test.pcm
+
+ffmpeg合并h264和aac命令：
+ffmpeg -i "track1.h264" -i "track2.aac" -vcodec copy -acodec copy  "res.mp4"
+
+ffmpeg分离h264和aac命令：
+ffmpeg -i test.ts -codec copy -bsf: h264_mp4toannexb -f h264 test_1126.h264
+
+ffmpeg命令推流
+ffmpeg -re -i test_local.ts -f flv rtmp://47.92.75.80:1935/live/test111
+ffmpeg -re -i test_local.ts -f flv rtmp://47.92.75.80:1935/live/01
+
+ffmpeg分开推音频+视频到RTMP服务器
+ffmpeg -i test_sdi.h264 -i test_sdi.aac -vcodec copy -acodec copy -f flv rtmp://47.92.75.80:1935/live/test111
+
+ffplay播放rtmp码流
+ffplay -x 400 -y 400 rtmp://47.92.75.80:1935/live/01 -fflags nobuffer
+ffplay -x 400 -y 400 rtmp://192.168.1.20:1935/live/01 -fflags nobuffer
+
+
+ffmpeg使用h264_mp4toannexb 过滤器
+
+ffmpeg.exe -i high_video.h264 -codec copy -bsf:v h264_mp4toannexb output_high.h264
+
+RK33999采集wav
+arecord -Dhw:0,0 -d 10 -f cd -r 48000 -c 2 -t wav test.wav
+
+rv1126采集Pcm
+rkmedia_ai_test -d default:CARD=rockchipsdi -r 48000 -o test_sdi.pcm
+
+
+RV1126音频采集PCM
+rkmedia_ai_test -d default:CARD=rockchipsdi -r 48000 -o test_sdi_origin.pcm
+
+
+
+
+RV1126音频采集AAC
+
+
+static int init_yadif_filters(const char *filters_descr)
+{
+    int ret ;
+    char args[512];
+    AVRational time_base = fmt_ctx->streams[video_stream_index]->time_base; /* 时间基数 */
+    AVFilterGraph *filter_graph = avfilter_graph_alloc();
+    AVFilter *filter_buffer = avfilter_get_by_name("buffer");
+    AVFilter *filter_yadif = avfilter_get_by_name("yadif");
+    AVFilter *filter_buffersink = avfilter_get_by_name("buffersink");
+
+    snprintf(args, sizeof(args),
+             "video_size=%dx%d:pix_fmt=%d:time_base=%d/%d:pixel_aspect=%d/%d",
+             dec_ctx->width, dec_ctx->height, dec_ctx->pix_fmt,
+             time_base.num, time_base.den,
+             dec_ctx->sample_aspect_ratio.num, dec_ctx->sample_aspect_ratio.den);
+
+    ret = avfilter_graph_create_filter(&buffersrc_ctx, filter_buffer, "in",
+                                       args, NULL, filter_graph);
+    if (ret < 0)
+    {
+        av_log(NULL, AV_LOG_ERROR, "Cannot create buffer source\n");
+    }
+         
+    ret = avfilter_graph_create_filter(&filter_yadif_ctx, filter_yadif, "yadif",
+                                       "mode=send_frame:parity=auto:deint=interlaced", NULL, filter_graph);
+    if (ret < 0)
+    {
+        av_log(NULL, AV_LOG_ERROR, "Cannot create yadif filter\n");
+    }
+
+    enum AVPixelFormat pix_fmts[] = { AV_PIX_FMT_YUV420P, AV_PIX_FMT_NONE };
+    ret = avfilter_graph_create_filter(&buffersink_ctx, filter_buffersink, "out",NULL, NULL,filter_graph);
+    if (ret < 0)
+    {
+        av_log(NULL, AV_LOG_ERROR, "Cannot create buffer Buffer link\n");
+    }
+
+    //av_opt_set_int_list(buffersink_ctx, "pix_fmts", pix_fmts, AV_PIX_FMT_NONE, AV_OPT_SEARCH_CHILDREN);
+
+    avfilter_link(buffersrc_ctx, 0, filter_yadif_ctx, 0);
+    avfilter_link(filter_yadif_ctx, 0, buffersink_ctx, 0);
+
+    return 0;
+}
